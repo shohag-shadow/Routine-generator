@@ -1,0 +1,15 @@
+flowchart TD
+    A["Visit next day and hour"] --> B{"Past Thursday?"}
+    B -->|Yes| C{"All weekly quotas met?"}
+    C -->|Yes| D["Keep timetable"]
+    C -->|No| E["Return failure to caller"]
+    B -->|No| F{"Any eligible subject<br/>for this slot?"}
+    F -->|No| G["Leave slot empty and recurse"]
+    F -->|Yes| H["Choose a subject and reserve slot"]
+    H --> I["Recurse to next hour"]
+    I --> J{"Found a timetable?"}
+    J -->|Yes| D
+    J -->|No| K["Undo reservation and restore counts"]
+    K --> M{"Another eligible subject?"}
+    M -->|Yes| H
+    M -->|No| E
